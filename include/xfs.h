@@ -34,6 +34,9 @@ extern int xfs_assert_largefile[sizeof(off_t)-8];
 #define BUILD_BUG_ON(condition) ((void)sizeof(char[1 - 2*!!(condition)]))
 #endif
 
+/* fake up kernel's iomap, (not) used in xfs_bmap.[ch] */
+struct iomap;
+
 #include <xfs/xfs_types.h>
 #include <xfs/xfs_fs.h>
 
