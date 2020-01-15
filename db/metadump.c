@@ -1482,7 +1482,7 @@ process_dir_leaf_block(
 		char				*free; /* end of ents */
 
 		/* Zero out space from end of ents[] to bests */
-		ents = M_DIROPS(mp)->leaf_ents_p(leaf);
+		ents = leafhdr.ents;
 		free = (char *)&ents[leafhdr.count];
 		ltp = xfs_dir2_leaf_tail_p(mp->m_dir_geo, leaf);
 		lbp = xfs_dir2_leaf_bests_p(ltp);
@@ -1497,7 +1497,7 @@ process_dir_leaf_block(
 		int				used;
 
 		/* Zero out space from end of ents[] to end of block */
-		ents = M_DIROPS(mp)->leaf_ents_p(leaf);
+		ents = leafhdr.ents;
 		free = (char *)&ents[leafhdr.count];
 		used = free - (char*)leaf;
 		memset(free, 0, mp->m_dir_geo->blksize - used);
