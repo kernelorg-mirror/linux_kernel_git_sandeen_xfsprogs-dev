@@ -1882,7 +1882,7 @@ process_single_fsb_objects(
 				int used;
 
 				libxfs_da3_node_hdr_from_disk(mp, &hdr, node);
-				used = M_DIROPS(mp)->node_hdr_size;
+				used = mp->m_dir_geo->node_hdr_size;
 
 				used += hdr.count
 					* sizeof(struct xfs_da_node_entry);
